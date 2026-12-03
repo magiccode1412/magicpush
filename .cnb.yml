@@ -73,6 +73,9 @@ $:
   vscode:
     - docker:
         build: .ide/Dockerfile
+      imports: 
+        - https://cnb.cool/magiccode1412/secret/-/blob/main/fnpack.crt
+        - https://cnb.cool/magiccode1412/secret/-/blob/main/fnpack.key
       services:
         - name: vscode
           options:
@@ -84,8 +87,19 @@ $:
           bash scripts/install.sh
           bash scripts/start.sh
       stages:
-        - name: 防止报错
-          script: ls -a
+        - name: 还原fnpack证书
+          script: |
+            mkdir -p "$CNB_BUILD_WORKSPACE/certs"
+            printf '%s' "$fnpack_crt" > "$CNB_BUILD_WORKSPACE/certs/fnpack.crt"
+            printf '%s' "$fnpack_key" > "$CNB_BUILD_WORKSPACE/certs/fnpack.key"
+            chmod 600 "$CNB_BUILD_WORKSPACE/certs/fnpack.key"
+        - name: 使用fnpack证书
+          script: |
+            cd $CNB_BUILD_WORKSPACE/certs
+            fnpack cert import -key ./fnpack.key -crt ./fnpack.crt
+      endStages:
+        - name: 清理fnpack证书
+          script: rm -rf "$CNB_BUILD_WORKSPACE/certs"
 
 main:
   web_trigger_docker_cnb:
