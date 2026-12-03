@@ -5,7 +5,7 @@
     <a href="https://www.160621.xyz/magicpush" target="_blank">官方网站</a> |
     <a href="https://www.160621.xyz/magicpush/guide/dev/overview.html" target="_blank">开发文档</a> |
     <a href="https://github.com/magiccode1412/magicpush" target="_blank">项目地址</a> |
-    <a href="docs/CHANGELOG.md">更新日志</a> |
+    <a href="https://www.160621.xyz/magicpush/guide/changelog.html" target="_blank">更新日志</a> |
     <a href="https://cnb.cool/magiccode1412/magicpush/-/issues" target="_blank">唯一反馈渠道</a>
   </span>
   <p>一个支持多种消息渠道的推送服务管理平台，用户可以通过标准化的REST API接口将消息推送到多种通知渠道。</p>

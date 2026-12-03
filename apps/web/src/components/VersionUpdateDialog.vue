@@ -61,7 +61,7 @@
         <el-button @click="$emit('update:visible', false)">关闭</el-button>
         <el-button v-if="isRemoteUpdate" type="primary" @click="handleGoToRelease">
           <ExternalLink class="w-4 h-4 mr-1" />
-          前往查看<a href="https://github.com/magiccode1412/magicpush/blob/main/docs/CHANGELOG.md" target="_blank">更新日志</a>
+          前往查看<a href="https://www.160621.xyz/magicpush/guide/changelog.html" target="_blank">更新日志</a>
         </el-button>
       </div>
     </template>
