@@ -1,6 +1,6 @@
 {
   "name": "magicpush",
-  "version": "1.15.0",
+  "version": "1.16.0",
   "displayName": "MagicPush",
   "description": "支持多渠道消息推送的统一管理平台",
   "repository": {
@@ -8,6 +8,22 @@
     "url": ""
   },
   "changelog": [
+    {
+      "version": "1.16.0",
+      "date": "2026-12-03",
+      "type": "release",
+      "changes": [
+        "Telegram 渠道新增可选 API Host，支持通过 Cloudflare 等反向代理访问 Telegram API（留空继续使用官方地址）",
+        "飞牛应用更新图标；管理后台图片资源改用 WebP 格式，减小页面体积",
+        "文档站更新日志链接统一指向文档站，并新增 Bug 反馈 Issue 模板",
+        "修复服务端读取 version.json 路径错误导致版本信息可能获取失败的问题",
+        "修复渠道绑定/编辑弹窗关闭后表单状态残留，以及切换渠道类型时的校验提示问题",
+        "修复移动端弹窗、抽屉与浮层超出视口导致的横向滚动",
+        "升级 postcss、source-map-js、follow-redirects 等依赖，修复相关安全漏洞",
+        "CI/CD：重构 GitHub 同步流水线并扩展至 main/dev 推送触发；README 更新反馈渠道链接",
+        "发版流程规则更新：从 Git 变更自动推导更新日志，并统一同步各端版本"
+      ]
+    },
     {
       "version": "1.15.0",
       "date": "2026-11-02",

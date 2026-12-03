@@ -1,5 +1,5 @@
 appname               = magicpush
-version               = 1.15.0
+version               = 1.16.0
 display_name          = 魔法推送
 desc                  = """一个支持多种消息渠道的统一推送服务管理平台，通过标准化的REST API接口实现消息推送
 目前支持21个渠道：
@@ -12,10 +12,10 @@ maintainer            = 魔法代码
 maintainer_url        = https://github.com/magiccode1412
 desktop_uidir         = ui
 desktop_applaunchname = magicpush.Application
-changelog             = """- 新增推送渠道-MQTT（支持 JSON / 纯文本载荷，可配置 QoS / Retain / TLS）
-- 入站配置新增「飞牛OS」数据来源类型（内置标题/内容映射模板）
-- 新增 DEBUG_BODY 环境变量，可临时将请求体打印到终端用于调试
-- 改用 trust proxy 解析真实客户端 IP
-- 修复大量依赖安全漏洞（vite、fast-uri、nanoid、postcss、qs、body-parser、nodemailer、follow-redirects、source-map-js、ip-address、axios、lodash-es 等）
-- 项目结构迁移至 apps 目录（server / web / website / fnapp）
+changelog             = """- Telegram 渠道新增可选 API Host，支持通过 Cloudflare 等反向代理访问 Telegram API
+- 飞牛应用更新图标，管理后台图片改用 WebP 格式
+- 修复服务端版本文件路径读取错误
+- 修复渠道绑定/编辑弹窗表单状态残留与类型校验问题
+- 修复移动端弹窗与浮层超出视口导致的横向滚动
+- 升级 postcss、source-map-js、follow-redirects 等依赖，修复相关安全漏洞
 """
