@@ -53,7 +53,7 @@ RUN npm install -g @tencent-ai/codebuddy-code
 
 # 安装飞牛fpk工具
 RUN cd /root \
-    && curl -fsSL -o fnpack https://static2.fnnas.com/fnpack/fnpack-1.2.3-linux-amd64 \
+    && curl -fsSL -o fnpack https://static2.fnnas.com/fnpack/fnpack-1.3.3-linux-amd64 \
     && chmod +x fnpack \
     && mv fnpack /usr/local/bin/fnpack
 
