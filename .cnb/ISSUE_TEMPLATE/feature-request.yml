@@ -1,0 +1,64 @@
+# .cnb/ISSUE_TEMPLATE/feature-request.yml
+name: 功能需求
+description: 提交功能需求请填写背景、期望行为与验收标准
+title: "[Feature] "
+labels: ["feature"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前请先搜索已有 Issue，避免重复提需；请说明使用场景与可验证的验收标准，减少来回追问。
+  - type: textarea
+    attributes:
+      label: 需求背景
+      description: 为什么要做这个功能，解决了什么问题或痛点
+      placeholder: 请描述当前场景、遇到的问题以及该功能带来的价值
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: 期望行为
+      description: 请描述期望的交互方式、功能边界与关键流程
+      placeholder: 请描述用户如何操作、系统如何响应，以及不包含的范围
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: 替代方案
+      description: 现有功能或临时办法能否满足，若不能请说明原因
+      placeholder: 例如当前通过手工步骤绕过，但存在……问题
+  - type: dropdown
+    attributes:
+      label: 优先级
+      options: [P0, P1, P2, P3]
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: 涉及模块
+      multiple: true
+      options: [前端, 后端, 数据, 文档, 其他]
+  - type: markdown
+    attributes:
+      value: |
+        ## 验收标准
+      includeInBody: true
+  - type: textarea
+    attributes:
+      label: 验收标准
+      description: 请给出可验证的完成条件，便于确认需求已交付
+      placeholder: |
+        1. 给定……条件，执行……操作，结果符合……
+        2. 兼容……场景，不引入……问题
+    validations:
+      required: true
+  - type: checkboxes
+    attributes:
+      label: 提交前自查
+      options:
+        - label: 已搜索并确认无重复需求
+          required: true
+        - label: 已补充具体使用场景
+          required: true
+        - label: 已确认无敏感信息
+          required: true
