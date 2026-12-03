@@ -1,5 +1,8 @@
 blank_issues_enabled: false # 是否允许创建空白 Issue，默认 true
 contact_links:
-  - name: 使用帮助
-    url: https://cnb.cool/docs
-    about: 使用过程中遇到的问题，可以在这里获取帮助
+  - name: 项目文档（正式版）
+    url: https://magicpush.160621.xyz/
+    about: 使用过程中遇到的问题，可以查看项目文档
+  - name: 项目文档（开发版）
+    url: https://dev-magicpush.160621.xyz/
+    about: 使用过程中遇到的问题，可以查看项目文档
