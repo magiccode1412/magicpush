@@ -11,7 +11,7 @@ enabled: true
 ## 前置检查
 
 1. 先确认工作区状态干净；如果有未提交变更，先向用户确认处理方式，不擅自 stash、提交或丢弃。
-2. 确认当前分支、最新提交和远端状态；真实发版必须基于 `main` 分支。
+2. 确认当前分支、最新提交和远端状态；真实发版必须基于 `main` 分支。若 `dev` 等开发分支存在未合入 `main` 的提交，发版前先取得用户确认，并将这些提交合入 `main` 后再继续。
 3. 读取 `version.json` 的 `version` 作为当前版本源。
 4. 查找最近的 `vX.Y.Z` tag；如果没有 tag，则根据 `version.json` 和 Git 历史向用户确认基线。
 5. 分析从最近 tag 到当前 `main` 的提交信息、diff 和影响范围；信息不足时先询问用户，不猜测功能点。
@@ -33,6 +33,7 @@ enabled: true
 4. 按现有风格分组：新增、改进、修复、安全、其他；无内容的分组不要保留。
 5. 内容从提交信息和 diff 归纳，写用户可感知的变化，不写无意义的提交哈希或内部文件路径。
 6. 同步更新 `version.json` 的 `changelog` 数组，只保留最新的结构化条目与既有条目。
+7. 同步更新 `apps/fnapp/manifest` 的 `changelog` 文案和 `apps/website/guide/deploy/feiNiu.md` 中标记“当前”的版本说明，使其与新版本号一致。
 
 ## 版本文件同步
 
@@ -44,9 +45,10 @@ AI 必须把所有应用版本同步为新版本号：
 - `apps/web/package.json`：`version`。
 - `apps/web/src/utils/version.js`：`VERSION.version`。
 - `apps/web/public/version.json`：`version` 和最新 `changelog`。
-- `apps/fnapp/manifest`：`version`。
+- `apps/fnapp/manifest`：`version` 和 `changelog` 文案。
 - `apps/fnapp/app/docker/docker-compose.yaml`：镜像 tag 中的版本号。
 - `apps/website/guide/changelog.md`：顶部更新日志。
+- `apps/website/guide/deploy/feiNiu.md`：标记“当前”的版本说明。
 
 ## 提交与 Tag
 
@@ -60,7 +62,7 @@ AI 必须把所有应用版本同步为新版本号：
 ## 验证与收尾
 
 - 确认本地和远端都能看到 `vX.Y.Z` tag。
-- 确认 `version.json`、各应用版本文件和文档站 changelog 一致。
+- 确认 `version.json`、各应用版本文件、文档站 changelog、`apps/fnapp/manifest` 的 `changelog` 文案和 `apps/website/guide/deploy/feiNiu.md` 的“当前”版本标记一致。
 - 告知用户发版提交与 tag 已完成，并提示到 CNB 手动点击“构建生产 docker 镜像”按钮发布镜像。
 - 本次规则流程不自动构建、不推送 Docker 镜像，不修改 `.cnb.yml` 或 `.cnb/web_trigger.yml`。
 
