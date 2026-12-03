@@ -1,0 +1,34 @@
+# .cnb/ISSUE_TEMPLATE/bug-report.yml
+name: Bug 反馈
+description: 提交缺陷请填写复现步骤与版本
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前请先搜索已有 Issue，避免重复反馈。
+  - type: input
+    attributes:
+      label: 版本号
+      placeholder: 例如 1.0.0
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: 复现步骤
+      placeholder: 请描述完整的复现步骤
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: 严重度
+      options: [P0, P1, P2, P3]
+    validations:
+      required: true
+  - type: checkboxes
+    attributes:
+      label: 提交前自查
+      options:
+        - label: 已确认无敏感信息
+          required: true
