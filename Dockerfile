@@ -35,8 +35,8 @@ COPY apps/server/package.json ./server/
 # 复制前端构建产物
 COPY --from=web-builder /app/web/dist ./web/dist
 
-# 复制版本信息
-COPY version.json ./
+# 复制版本信息到 /app/version.json，与 config/version.js 的候选路径一致
+COPY version.json /app/version.json
 
 # 创建数据目录
 RUN mkdir -p server/data server/logs

@@ -6,7 +6,15 @@ const path = require('path');
  * 从 version.json 读取版本信息，确保版本号统一管理
  */
 
-const versionPath = path.resolve(__dirname, '../../../../version.json');
+// 兼容两种目录布局：
+// 1. 源码开发：/workspace/apps/server/src/config，4 层上是仓库根目录
+// 2. Docker 镜像：/app/server/src/config，3 层上是 /app/version.json
+const versionPath = [
+  path.resolve(__dirname, '../../../../version.json'),
+  path.resolve(__dirname, '../../../version.json'),
+  path.resolve(process.cwd(), 'version.json'),
+  path.resolve(process.cwd(), '../version.json'),
+].find((candidate) => fs.existsSync(candidate)) || path.resolve(__dirname, '../../../../version.json');
 
 let versionCache = null;
 

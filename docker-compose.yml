@@ -1,8 +1,8 @@
 services:
   server:
     build:
-      context: ./apps/server
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: apps/server/Dockerfile
     container_name: magicpush-server
     restart: unless-stopped
     ports:
