@@ -21,3 +21,6 @@ coverage/
 
 # 回收站
 .Trash-0
+
+# fnpack证书
+certs/

@@ -1,10 +1,6 @@
 {
   "name": "magicpush",
-<<<<<<< HEAD
-  "version": "1.15.0",
-=======
   "version": "1.16.0",
->>>>>>> origin/main
   "displayName": "MagicPush",
   "description": "支持多渠道消息推送的统一管理平台",
   "repository": {
@@ -13,12 +9,6 @@
   },
   "changelog": [
     {
-<<<<<<< HEAD
-      "version": "1.15.0",
-      "date": "2026-11-02",
-      "type": "release",
-      "changes": [
-=======
       "version": "1.16.0",
       "date": "2026-12-03",
       "type": "release",
@@ -39,7 +29,6 @@
       "date": "2026-11-02",
       "type": "release",
       "changes": [
->>>>>>> origin/main
         "新增推送渠道-MQTT（将消息发布到任意 MQTT Broker，支持 JSON / 纯文本载荷，可配置 QoS / Retain / TLS）",
         "入站配置新增「飞牛OS」数据来源类型（内置标题/内容映射模板）",
         "新增 DEBUG_BODY 环境变量，可临时将请求体打印到终端用于调试",
