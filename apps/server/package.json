@@ -30,7 +30,7 @@
     "socks-proxy-agent": "^8.0.2",
     "uuid": "^14.0.1",
     "winston": "^3.12.0",
-    "ws": "^8.21.0",
+    "ws": "8.23.0",
     "xiaoii": "^1.0.10"
   },
   "devDependencies": {
@@ -49,7 +49,8 @@
       "qs": "^6.16.1",
       "ip-address": "^10.7.1",
       "proxy-addr": "^2.0.8",
-      "fast-uri": "^3.1.4"
+      "fast-uri": "^3.1.4",
+      "ws": "8.23.0"
     }
   }
 }
